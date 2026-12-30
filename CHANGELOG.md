@@ -9,7 +9,8 @@ Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
 - New rule `model-control-tag` flags standalone model control tag lines such as `</thinking>`, `<antArtifact ...>`,
   `</function_calls>` and `<|im_end|>`, skipping strings, docstrings, fences, tests and paired `<thinking>` prompt files,
-  so a score can go up.
+  so a score can go up
+  ([#859](https://github.com/tisankanj/slop-check/pull/859), [@omerdeb](https://github.com/omerdeb)).
 - New rule `source-code-fence` flags a Markdown code fence left on the first or last non-blank line of a code file, so a
   score can go up
   ([#823](https://github.com/tisankanj/slop-check/pull/823), [@senarais](https://github.com/senarais)).
