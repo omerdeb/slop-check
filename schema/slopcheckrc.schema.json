@@ -199,6 +199,15 @@
           ],
           "description": "Citation marker pasted from a chat."
         },
+        "model-control-tag": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off",
+            "warn"
+          ],
+          "description": "Model control tag left in the file."
+        },
         "placeholder-test": {
           "type": "string",
           "enum": [

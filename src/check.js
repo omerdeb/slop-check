@@ -1147,6 +1147,9 @@ export function checkFile(file, allEnabled, baseline, path = file.path, stats = 
   const nextLine = findNextLineIgnored(ignoreLines, knownRuleIds);
 
   const info = fileInfo(file.path, firstLine);
+  const hasThinkingPair = allEnabled.has('model-control-tag') && info.style === 'text'
+    && markerLines.some((line) => line.text.trim() === '<thinking>')
+    && markerLines.some((line) => line.text.trim() === '</thinking>');
   const docInfo = { ...info, style: 'text' };
   const allRules = customRules.length > 0 ? [...RULES, ...customRules] : RULES;
   const rules = allRules.filter((rule) => rule.scope === 'line' && allEnabled.has(rule.id) && rule.appliesTo(info));
@@ -1225,7 +1228,7 @@ export function checkFile(file, allEnabled, baseline, path = file.path, stats = 
       ? readCommentBlock(file.lines, comments, i, isNewLine)
       : readCommentBlock(contextLines, contextComments, contextIndex, isNewLine));
     const text = comments[i].markupText ?? line.text;
-    const baseCtx = { text, ...comments[i], previousIsComment, previous: above, next, lookahead, codeBelow, commentBlock, file: activeInfo, debugWrappers: debugWrappers ? debugWrappers[i] : null, inFence: Boolean(fenced && fenced.has(line.number)), fenceKnown: file.fenceKnown, isFileBoundary: boundaryLines.has(line.number) };
+    const baseCtx = { text, ...comments[i], previousIsComment, previous: above, next, lookahead, codeBelow, commentBlock, file: activeInfo, debugWrappers: debugWrappers ? debugWrappers[i] : null, inFence: Boolean(fenced && fenced.has(line.number)), fenceKnown: file.fenceKnown, isFileBoundary: boundaryLines.has(line.number), hasThinkingPair };
     const lineComments = comments[i].comments;
     const contexts = lineComments && lineComments.length > 1
       ? lineComments.map((comment) => ({ ...baseCtx, comment }))

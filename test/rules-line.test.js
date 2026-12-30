@@ -2183,3 +2183,27 @@ describe('source-code-fence', () => {
     assert.deepEqual(findings('test/fixtures/answer.ts', [fence + 'ts', 'run();', fence]), []);
   });
 });
+
+describe('model-control-tag', () => {
+  const rule = new Set(['model-control-tag']);
+  function findings(path, text) {
+    const markerLines = text.map((text, index) => ({ number: index + 1, text }));
+    return checkFile({ path, lines: markerLines, markerLines, fenceKnown: true }, rule)
+      .map((finding) => finding.line);
+  }
+  test('flags stray control tags in code and Markdown', () => {
+    assert.deepEqual(findings('README.md', ['## Setup', '</thinking>', 'Run npm install.']), [2]);
+    assert.deepEqual(findings('a.py', ['total = 1', '<|im_end|>']), [2]);
+    assert.deepEqual(findings('a.ts', ['<antArtifact identifier="x" type="text/plain">', '</antArtifact>', '</function_calls>']), [1, 2, 3]);
+    assert.deepEqual(findings('notes.txt', ['<|im_start|>', '<|endoftext|>', '<|eot_id|>']), [1, 2, 3]);
+  });
+  test('keeps strings, docstrings, fences, inline code, tests and paired thinking prompts quiet', () => {
+    assert.deepEqual(findings('b.py', ["STOP = '<|im_end|>'"]), []);
+    assert.deepEqual(findings('b.py', ['def f():', '    """', '    </thinking>', '    """']), []);
+    assert.deepEqual(findings('c.js', ['const s = `', '<|im_end|>', '`;']), []);
+    assert.deepEqual(findings('c.md', ['Reasoning models wrap text in `<thinking>` tags.']), []);
+    assert.deepEqual(findings('d.md', ['```text', '</thinking>', '```']), []);
+    assert.deepEqual(findings('prompt.md', ['<thinking>', 'reason step by step', '</thinking>']), []);
+    assert.deepEqual(findings('a.test.ts', ['<|im_end|>']), []);
+  });
+});

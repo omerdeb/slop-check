@@ -1606,6 +1606,25 @@ export const RULES = [
     check: (ctx) => matchesAny(ctx.isMarkup ? ctx.comment ?? '' : ctx.text, CHAT_CITATIONS),
   },
   {
+    id: 'model-control-tag',
+    weight: HIGH,
+    defaultOn: true,
+    scope: 'line',
+    message: 'Model control tag left in the file.',
+    appliesTo: (file) => !file.isTest && !file.isFixture,
+    check: (ctx) => {
+      if (ctx.startsInString || ctx.isDocstring || ctx.inFence) return false;
+      const trimmed = ctx.text.trim();
+      if (!/^(?:<\/?thinking>|<antArtifact(?:\s[^>]+)?>|<\/antArtifact>|<\/function_calls>|<\|(?:im_start|im_end|endoftext|eot_id)\|>)$/.test(trimmed)) {
+        return false;
+      }
+      if (ctx.file.style === 'text' && ctx.hasThinkingPair && (trimmed === '<thinking>' || trimmed === '</thinking>')) {
+        return false;
+      }
+      return true;
+    },
+  },
+  {
     id: 'placeholder-test',
     weight: MEDIUM,
     defaultOn: true,

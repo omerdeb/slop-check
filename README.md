@@ -238,6 +238,7 @@ posts nothing. A wrong input value stops the run before it reads the folder, so 
 | `edit-marker` | high | `<<<<<<< SEARCH`, `>>>>>>> REPLACE`, `*** Begin Patch`, `*** Update File: ` |
 | `source-code-fence` | high | Markdown backtick fence on the first or last non-blank line of a code file |
 | `chat-citation` | high | `:contentReference[oaicite:2]`, `【4†source】`, `turn0search3` <!-- slop-check-ignore chat-citation --> |
+| `model-control-tag` | high | Standalone model control tag lines such as `</thinking>`, `<antArtifact ...>`, `</function_calls>` and `<|im_end|>` |
 | `placeholder-test` | medium | `expect(true).toBe(true)`, `it('...', () => {})`, `assert True`, `assertTrue(true)`, `assert!(true)`, `XCTAssertTrue(true)` |
 | `catch-rethrow` | medium | A catch block that only rethrows |
 | `debug-leftover` | medium | `debugger`, `console.log('user:', user)`, `breakpoint()`, `ipdb.set_trace()`, `dbg!`, `binding.pry`, `binding.break`, `var_dump()`, `print(f"{x=}")` |

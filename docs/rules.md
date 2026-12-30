@@ -248,6 +248,21 @@ Bad:  Node 20 is supported :contentReference[oaicite:2]{index=2}.
 Good: Node 20 is supported.
 ```
 
+## model-control-tag
+
+High. On by default. Skips test files, fixtures, strings, docstrings and Markdown code fences.
+
+Catches a whole trimmed line that is a leftover model control tag: `<thinking>`, `</thinking>`, `<antArtifact ...>`, `</antArtifact>`, `</function_calls>`, `<|im_start|>`, `<|im_end|>`, `<|endoftext|>` or `<|eot_id|>`.
+
+In Markdown and plain-text files, `<thinking>` and `</thinking>` are skipped when the whole file contains both, so prompt templates stay quiet.
+
+Why: these tags are emitted by a model's output format, never by hand-written source code or docs.
+
+```text
+Bad:  </thinking>
+Good: Run npm install.
+```
+
 ## placeholder-test
 
 Medium. On by default. Test files only, in JavaScript, TypeScript, Python, Java, Kotlin, C#,
