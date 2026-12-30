@@ -1970,7 +1970,7 @@ test('--print-config names the first reason a file is not checked (#385)', (t) =
     'binary.js': 'a\0b',
     'a.log.js': 'run();\n',
     'kept.log.js': 'run();\n',
-    'code.ipynb': JSON.stringify({ cells: [{ cell_type: 'markdown', source: 'text' }] }),
+    'code.ipynb': JSON.stringify({ cells: [{ cell_type: 'raw', source: 'text' }] }),
     'picture.png': 'x',
   };
   for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);
@@ -1991,7 +1991,7 @@ test('--print-config names the first reason a file is not checked (#385)', (t) =
     'vendored.js': 'linguist-vendored in the Git attributes',
     'made.js': 'it has a generated-code header',
     'off.js': 'slop-check-ignore-file in the file',
-    'code.ipynb': 'the notebook has no code cells',
+    'code.ipynb': 'the notebook has no code or Markdown cells',
   };
   for (const [path, reason] of Object.entries(expected)) {
     assert.equal(reasonFor(path), `${path} is not checked: ${reason}`);

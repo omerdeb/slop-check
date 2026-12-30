@@ -161,7 +161,7 @@ export function describeFile(root, path, config) {
     return notChecked('slop-check-ignore-file in the file');
   }
   if (parts.length === 0) {
-    return notChecked('the notebook has no code cells');
+    return notChecked('the notebook has no code or Markdown cells');
   }
   const heading = `${path} is checked as ${getRuleExtension(cellPath, firstLine) || 'dockerfile'}${exists ? '' : ' (there is no such file, so only its path was read)'}`;
   return `${[heading, ...ruleRows(path, cellPath, config, ignored, firstLine)].join('\n')}\n`;
